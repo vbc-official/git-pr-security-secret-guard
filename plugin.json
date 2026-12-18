@@ -1,0 +1,22 @@
+{
+  "name": "git-pr-security-secret-guard",
+  "version": "1.0.0",
+  "description": "Zero-token pre-commit & PR guard for 25+ secrets, VN/global PII, OWASP sinks, and <350-token AI briefs. | Bảo mật Git/PR 0-token: quét secret, PII Việt Nam & tạo brief <350 token.",
+  "author": "VBC (vbc-official)",
+  "license": "MIT",
+  "repository": "https://github.com/vbc-official/git-pr-security-secret-guard",
+  "keywords": [
+    "git-security",
+    "secret-scanning",
+    "pii-detection",
+    "vietnam-cccd",
+    "owasp",
+    "pre-commit",
+    "pr-review",
+    "low-token",
+    "bilingual-en-vi"
+  ],
+  "skills": [
+    "./skills/git-pr-security-secret-guard"
+  ]
+}

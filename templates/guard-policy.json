@@ -1,0 +1,14 @@
+{
+  "fail_on": "HIGH",
+  "ignore_rules": [],
+  "ignore_paths": [
+    "node_modules/",
+    ".git/",
+    "__pycache__/",
+    "dist/",
+    "build/"
+  ],
+  "pr_brief": {
+    "max_tokens": 340
+  }
+}

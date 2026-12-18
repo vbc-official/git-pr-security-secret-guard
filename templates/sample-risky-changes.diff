@@ -1,0 +1,37 @@
+diff --git a/src/config/database.ts b/src/config/database.ts
+index 1111111..2222222 100644
+--- a/src/config/database.ts
++++ b/src/config/database.ts
+@@ -1,4 +1,6 @@
+ export const DB_CONFIG = {
+-  url: process.env.DATABASE_URL || "",
++  url: "postgres://demo_user:DemoPass123456@localhost:5432/app_db",
++  secret_key: "DEMO_FAKE_SECRET_KEY_0000",
+ };
+diff --git a/src/api/customer_kyc.py b/src/api/customer_kyc.py
+index 3333333..4444444 100644
+--- a/src/api/customer_kyc.py
++++ b/src/api/customer_kyc.py
+@@ -10,3 +10,12 @@ def get_customer(cursor, user_id):
+-    cursor.execute("SELECT * FROM customers WHERE id = %s", (user_id,))
++    query = "SELECT * FROM customers WHERE id = " + user_id
++    cursor.execute(query)
++    sample_cccd = "001099000000"
++    sample_mst = "0100000000"
++    sample_phone = "0900000001"
++    return {
++        "cccd": sample_cccd,
++        "mst": sample_mst,
++        "phone": sample_phone,
++    }
+diff --git a/src/utils/runner.py b/src/utils/runner.py
+index 5555555..6666666 100644
+--- a/src/utils/runner.py
++++ b/src/utils/runner.py
+@@ -1,2 +1,4 @@
++import subprocess
++
+ def run_task(cmd):
+-    return "safe"
++    eval(cmd)
++    return subprocess.run(cmd, shell=True, check=False)
